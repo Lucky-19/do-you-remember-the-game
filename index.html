@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tebak Gambar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="screen active">
+    <h1>DO YOU REMEMBER?</h1>
+    <p class="subtitle">SUPER HARD GAME</p>
+    <button onclick="startGame()">START</button>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="gameScreen" class="screen">
+    <div class="game-container">
+      <h1>DO YOU REMEMBER?</h1>
+      <p id="levelText":>LEVEL 1</p>
+
+      <div class="image-box">
+        <img id="img1" src="assets/images/gambar1.png" alt="GAMBAR 1">
+        <img id="img2" src="assets/images/gambar2.png" alt="GAMBAR 2">
+      </div>
+      
+    <p id="shownAnswer" class="shown-answer"></p>
+
+      <input
+        type="text"
+        id="answerInput"
+        placeholder="MASUKKAN JAWABAN"
+        autocomplete="off"
+      />
+
+      <button onclick="submitAnswer()">SUBMIT</button>
+      <p id="feedback"></p>
+      <button class="back-btn" onclick="goBack()">BACK</button>
+    </div>
+  </div>
+
+<!-- MASCOT -->
+<div class="mascot-container">
+  <img
+    src="assets/images/nahida.png"
+    id="mascot"
+    class="mascot"
+    alt="MASCOT"
+  >
+  <div id="bubble">SELAMAT DATANG DI KUIS DAR DER DOR</div>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
