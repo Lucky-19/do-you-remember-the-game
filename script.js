@@ -41,8 +41,14 @@ function goBack() {
 
   switch (lastScreen) {
     case "game":
-      startGame();
-      break;
+     if (currentLevel > 1) {
+    currentLevel--;
+    updateLevelText();
+    loadQuestion();
+  } else {
+    startGame();
+  }
+  break;
 
     case "result":
       loadQuestion();
@@ -100,7 +106,7 @@ function updateLevelText() {
 ===================== */
 
 function loadQuestion() {
-  lastScreen = "result";
+  lastScreen = "game";
 
   const levelData = levels[currentLevel - 1];
 
@@ -175,7 +181,7 @@ function submitAnswer() {
 ===================== */
 
 function showResultScreen() {
-  lastScreen = "transition";
+  lastScreen = "result";
 
   const gameContainer = document.querySelector(".game-container");
 
@@ -199,7 +205,7 @@ function showResultScreen() {
 ===================== */
 
 function showTransition() {
-  lastScreen = "letter";
+  lastScreen = "transition";
 
   const gameContainer = document.querySelector(".game-container");
 
@@ -225,7 +231,7 @@ let letterIndex = 0;
 let finishedLetters = false;
 
 function showLetterScreen() {
-  lastScreen = "confession";
+  lastScreen = "letter";
 
   const container = document.querySelector(".game-container");
   container.classList.add("dark-scene");
@@ -265,7 +271,7 @@ function revealLetters() {
 let noClickCount = 0;
 
 function showConfessionScreen() {
-  lastScreen = "final";
+  lastScreen = "confession";
 
   const container = document.querySelector(".game-container");
   container.classList.remove("dark-scene");
@@ -316,14 +322,14 @@ function acceptLove() {
 ===================== */
 
 function showFinalScreen() {
-  lastScreen = "confession";
+  lastScreen = "final";
 
   const container = document.querySelector(".game-container");
 
   container.innerHTML = `
     <div class="final-screen">
       <p>
-        Untuk orang yang paling aku sayangin, yang selalu nemenin aku,
+        Untuk orang yang paling aku sayang, yang selalu nemenin aku,
         yang selalu ketawa sama hal receh, yang selalu support aku,
         kamu adalah berkat luar biasa yang Tuhan kasih ke aku.
         <br><br>
